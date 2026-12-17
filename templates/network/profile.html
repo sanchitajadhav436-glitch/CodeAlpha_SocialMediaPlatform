@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}@{{ person.username }} · Connectly{% endblock %}
+{% block content %}
+<section class="panel profile-card">
+  {% if profile.avatar_url %}<img class="avatar" src="{{ profile.avatar_url }}" alt="Profile photo">{% else %}<div class="avatar placeholder">{{ person.username|first|upper }}</div>{% endif %}
+  <h1>@{{ person.username }}</h1>
+  <p>{{ profile.bio|default:"This user has not added a bio yet." }}</p>
+  <p class="muted">{{ person.posts.count }} posts · {{ person.follower_links.count }} followers · {{ person.following_links.count }} following</p>
+  {% if user.is_authenticated and user != person %}
+  <form method="post" action="{% url 'toggle_follow' person.username %}">{% csrf_token %}<button class="primary" type="submit">{% if is_following %}Unfollow{% else %}Follow{% endif %}</button></form>
+  {% elif user == person %}<a class="button-link" href="{% url 'edit_profile' %}">Edit profile</a>{% endif %}
+</section>
+<h2 class="section-title">Posts by @{{ person.username }}</h2>
+{% for post in posts %}
+<article class="post panel">
+  <div class="muted">{{ post.created_at|date:"M d, Y · g:i A" }}</div>
+  <p class="post-content">{{ post.content|linebreaksbr }}</p>
+  <div class="muted">{{ post.likes.count }} likes · {{ post.comments.count }} comments</div>
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'toggle_like' post.id %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'profile' person.username %}"><button class="secondary" type="submit">{% if post.id in liked_ids %}Unlike{% else %}Like{% endif %}</button></form>
+  {% endif %}
+</article>
+{% empty %}<div class="panel">No posts yet.</div>{% endfor %}
+{% endblock %}
