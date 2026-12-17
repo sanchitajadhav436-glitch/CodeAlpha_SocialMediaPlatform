@@ -56,10 +56,8 @@ Connectly is a Full Stack Social Media Platform developed using Python Django, H
 
    `http://127.0.0.1:8000/`
 
-## Project Purpose
+## Project Information
 
-This project is developed as part of the CodeAlpha Full Stack Development Internship – Task 2 (Social Media Platform).
-
-## Developed By
-
-CodeAlpha Full Stack Development Intern
+- Internship: CodeAlpha
+- Domain: Full Stack Development
+- Developer: Sanchita Jadhav
